@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Son Sport Rehab System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">SSR</div>
+      <div><h1>Son Sport Rehab</h1><p>Sports Science • Rehab • RTS</p></div>
+    </div>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#assessment">Assessment</a>
+      <a href="#database">Database</a>
+      <a href="#ai">AI Rehab Assistant</a>
+      <a href="#injury">Injury Library</a>
+      <a href="#exercise">Exercise Library</a>
+      <a href="#muscle">Muscle Library</a>
+      <a href="#tests">Special Tests</a>
+      <a href="#rts">Return To Sport</a>
+      <a href="#nutrition">Nutrition</a>
+      <a href="#notes">Notes</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <section id="dashboard" class="hero card">
+      <div>
+        <p class="tag">Professional Rehab Dashboard</p>
+        <h2>Sports Science & Rehabilitation System</h2>
+        <p>Sistem ringkas untuk assessment, rekod pesakit, injury library, exercise library, special test dan cadangan rehab asas.</p>
+        <div class="buttons">
+          <a class="btn primary" target="_blank" href="https://docs.google.com/forms/d/e/1FAIpQLSeYBTi6BI1lxlgEuftrusXB3z7MRvtkK3PYuBiBDEN44IvV_g/viewform?usp=header">Buka Google Form</a>
+          <a class="btn" target="_blank" href="https://docs.google.com/spreadsheets/d/1mp3HJuzTvKYuSACVz_z3NsSNRML9COUXhMF86OSMoRY/edit?usp=drivesdk">Buka Google Sheets</a>
+        </div>
+      </div>
+      <div class="stats">
+        <div><b>50+</b><span>Target Case LI</span></div>
+        <div><b>9</b><span>Joint Region</span></div>
+        <div><b>100+</b><span>Exercise Idea</span></div>
+        <div><b>70+</b><span>Special Test</span></div>
+      </div>
+    </section>
+
+    <section id="assessment" class="grid two">
+      <div class="card"><h3>Assessment Forms</h3><p>Gunakan Google Form untuk initial assessment, follow-up, pain score, ROM, MMT, special test dan RTS.</p><a class="btn primary" target="_blank" href="https://docs.google.com/forms/d/e/1FAIpQLSeYBTi6BI1lxlgEuftrusXB3z7MRvtkK3PYuBiBDEN44IvV_g/viewform?usp=header">Masuk Assessment Form</a></div>
+      <div id="database" class="card"><h3>Patient Database</h3><p>Data daripada Google Form akan masuk ke Google Sheets. Guna untuk lihat nama, kecederaan, pain score dan progress pesakit.</p><a class="btn" target="_blank" href="https://docs.google.com/spreadsheets/d/1mp3HJuzTvKYuSACVz_z3NsSNRML9COUXhMF86OSMoRY/edit?usp=drivesdk">Buka Patient Database</a></div>
+    </section>
+
+    <section id="ai" class="card">
+      <h3>AI Rehab Assistant</h3>
+      <p class="muted">Masukkan maklumat pesakit. Sistem akan beri cadangan asas. Ini bukan diagnosis muktamad; rujuk doktor/fisio jika red flag atau sakit teruk.</p>
+      <div class="formgrid">
+        <input id="sport" placeholder="Sukan: contoh volleyball" />
+        <select id="injuryInput"><option>Ankle Sprain</option><option>ACL Injury</option><option>Meniscus Injury</option><option>Shoulder Impingement</option><option>Achilles Tendinopathy</option><option>Low Back Pain</option><option>Hamstring Strain</option><option>Patellar Tendinopathy</option></select>
+        <input id="pain" type="number" min="0" max="10" placeholder="Pain score 0-10" />
+        <select id="phase"><option>Acute Phase</option><option>Subacute Phase</option><option>Strength Phase</option><option>RTS Phase</option></select>
+      </div>
+      <button class="btn primary" onclick="generatePlan()">Generate Cadangan Rehab</button>
+      <div id="aiResult" class="result"></div>
+    </section>
+
+    <section id="injury" class="card">
+      <h3>Injury Library</h3>
+      <div class="toolbar"><input id="injurySearch" onkeyup="filterCards('injurySearch','injuryList')" placeholder="Cari injury / joint..." /></div>
+      <div id="injuryList" class="library"></div>
+    </section>
+
+    <section id="exercise" class="card">
+      <h3>Exercise Library Full Body</h3>
+      <div class="toolbar"><input id="exerciseSearch" onkeyup="filterCards('exerciseSearch','exerciseList')" placeholder="Cari exercise / muscle / joint..." /></div>
+      <div id="exerciseList" class="library"></div>
+    </section>
+
+    <section id="muscle" class="card">
+      <h3>Muscle Library</h3>
+      <div id="muscleList" class="library"></div>
+    </section>
+
+    <section id="tests" class="card">
+      <h3>Special Test Library</h3>
+      <div class="toolbar"><input id="testSearch" onkeyup="filterCards('testSearch','testList')" placeholder="Cari special test..." /></div>
+      <div id="testList" class="library"></div>
+    </section>
+
+    <section id="rts" class="card">
+      <h3>Return To Sport Criteria</h3>
+      <div class="grid three">
+        <div class="mini"><h4>Phase 1</h4><p>Pain control, swelling turun, ROM asas, aktivasi otot.</p></div>
+        <div class="mini"><h4>Phase 2</h4><p>ROM hampir penuh, strength ≥70%, balance asas, movement control.</p></div>
+        <div class="mini"><h4>Phase 3</h4><p>Strength ≥80%, jog, landing, agility asas tanpa sakit.</p></div>
+        <div class="mini"><h4>Phase 4</h4><p>Hop test, COD, sprint, plyometric, sport specific drill.</p></div>
+        <div class="mini"><h4>Phase 5</h4><p>LSI ≥90%, no swelling 24 jam, confidence baik, coach clearance.</p></div>
+        <div class="mini"><h4>Red Flag</h4><p>Night pain, deformity, numbness, locking, giving way teruk, fever.</p></div>
+      </div>
+    </section>
+
+    <section id="nutrition" class="card">
+      <h3>Nutrition for Healing</h3>
+      <div class="grid three">
+        <div class="mini"><h4>Protein</h4><p>Target umum 1.6–2.2 g/kg/day untuk repair tisu dan muscle recovery.</p></div>
+        <div class="mini"><h4>Vitamin C + Collagen</h4><p>Boleh bantu sokong sintesis kolagen, sesuai untuk tendon/ligament rehab.</p></div>
+        <div class="mini"><h4>Omega-3</h4><p>Sokong kawalan inflamasi; jangan abaikan kalori dan karbohidrat untuk tenaga rehab.</p></div>
+      </div>
+    </section>
+
+    <section id="notes" class="card">
+      <h3>Quick Notes</h3>
+      <div class="notes">
+        <p><b>ROM:</b> Range of Motion. Ukur aktif dan pasif.</p>
+        <p><b>MMT:</b> Manual Muscle Testing 0/5 hingga 5/5.</p>
+        <p><b>LSI:</b> Limb Symmetry Index = injured limb / uninjured limb × 100%.</p>
+        <p><b>Progression rule:</b> naik level jika pain ≤3/10, tiada swelling baru, teknik baik, dan fungsi meningkat.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
